@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Form with Validation</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h2>Contact Us</h2>
+
+  <form id="contactForm" novalidate aria-describedby="formInstructions">
+    <p id="formInstructions" class="sr-only">
+      All fields are required. Submit button is disabled until form is valid.
+    </p>
+
+    <div class="form-control">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Your full name" aria-describedby="nameError" />
+      <div class="error-message" id="nameError" aria-live="polite"></div>
+    </div>
+
+    <div class="form-control">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="example@example.com" aria-describedby="emailError" />
+      <div class="error-message" id="emailError" aria-live="polite"></div>
+    </div>
+
+    <div class="form-control">
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" placeholder="Write your message here..." aria-describedby="messageError messageCount" maxlength="500"></textarea>
+      <div class="error-message" id="messageError" aria-live="polite"></div>
+      <div id="messageCount" class="char-count" aria-live="polite">0 / 500 characters</div>
+    </div>
+
+    <div class="buttons">
+      <button type="submit" id="submitBtn" disabled>Submit</button>
+      <button type="button" id="clearBtn" class="clear-btn">Clear</button>
+    </div>
+  </form>
+
+  <div class="success-message" id="successMessage" role="alert" aria-live="assertive" tabindex="-1">
+    Thank you! Your message has been sent successfully.
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+
+
